@@ -8,8 +8,8 @@ import (
 )
 
 type Server struct {
-	addr string
-	mux  *http.ServeMux
+	addr string         //addr 监听地址（比如 :8080）
+	mux  *http.ServeMux // mux 路由分发器（ServeMux）。它会根据 URL 路径决定把请求交给哪个 handler。
 }
 
 func New(addr string) *Server {
@@ -32,6 +32,9 @@ func (s *Server) Run() error {
 	return httpServer.ListenAndServe()
 }
 
+// ServeMux 会选 “最长匹配的 pattern”
+// 所以 /health 比 / 更长，会优先匹配到 health handler。
+// Server 自己持有 mux 可以避免路由没挂到你真正跑的 mux 上
 func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("/health", s.handleHealth)
 	s.mux.HandleFunc("/version", s.handleVersion)
