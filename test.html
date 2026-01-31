@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<body>
+<button id="btn">Connect & Send</button>
+<pre id="log"></pre>
+<script>
+    const log = (s) => document.getElementById('log').textContent += s + "\n";
+    document.getElementById('btn').onclick = () => {
+        const ws = new WebSocket("ws://localhost:8080/ws");
+        ws.onopen = () => { log("open"); ws.send("hello server"); };
+        ws.onmessage = (e) => log("msg: " + e.data);
+        ws.onerror = (e) => log("error");
+        ws.onclose = () => log("close");
+    };
+</script>
+</body>
+</html>
