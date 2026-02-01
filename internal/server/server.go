@@ -28,7 +28,7 @@ func (s *Server) Run() error {
 		ReadTimeout: 5 * time.Second,
 	}
 
-	log.Println("Listening on %s", s.addr)
+	log.Printf("Listening on %s", s.addr)
 	return httpServer.ListenAndServe()
 }
 
