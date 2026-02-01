@@ -5,6 +5,8 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"game-server/internal/ws"
 )
 
 type Server struct {
@@ -38,9 +40,11 @@ func (s *Server) Run() error {
 func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("/health", s.handleHealth)
 	s.mux.HandleFunc("/version", s.handleVersion)
+	s.mux.HandleFunc("/ws", ws.HandleWS)
 
 	//“兜底路由”：任何没匹配到的路径都走这里 -> 返回 JSON 404
 	s.mux.HandleFunc("/", s.handleNotFound)
+
 }
 
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
